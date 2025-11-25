@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Results</title>
+</head>
+<body>
+    <h1>Weather in 5 Random Countries from {{ continent }}</h1>
+
+    {% if error %}
+        <h3 style="color:red;">{{ error }}</h3>
+    {% else %}
+        <ul>
+            {% for item in results %}
+                <li>
+                    <strong>{{ item.country }}</strong> — Capital: {{ item.capital }}  
+                    <br>
+                    Temp: {{ item.temperature }} °C  
+                    <br>
+                    Description: {{ item.description }}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="/">Search Again</a> |
+    <a href="/history/">View History</a>
+</body>
+</html>

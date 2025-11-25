@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search History</title>
+</head>
+<body>
+    <h1>Past Searches</h1>
+
+    {% for record in records %}
+        <h3>Continent: {{ record.continent }}</h3>
+        <ul>
+        {% for item in record.results %}
+            <li>
+                {{ item.country }} — {{ item.capital }}
+                <br>
+                Temp: {{ item.temperature }} °C
+                <br>
+                {{ item.description }}
+            </li>
+            <br>
+        {% endfor %}
+        </ul>
+        <hr>
+    {% endfor %}
+
+    <a href="/">Back to Search</a>
+</body>
+</html>

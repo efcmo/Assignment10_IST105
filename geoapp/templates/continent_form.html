@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose Continent</title>
+</head>
+<body>
+    <h1>Select a Continent</h1>
+
+    <form method="POST" action="/results/">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+    <a href="/history/">View Search History</a>
+</body>
+</html>
+
